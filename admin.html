@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>管理后台 — OfferUp 校招汇</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛠️</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.admin-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+.draft-tip { background: var(--surface-yellow-wash); border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 900; color: var(--color-tangerine); }
+.admin-table-wrap { overflow-x: auto; border-radius: var(--radius-cards); box-shadow: var(--lift-violet); background: #fff; }
+table.admin-table { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 980px; }
+.admin-table th { background: linear-gradient(135deg, var(--color-electric-violet), var(--color-vivid-blue)); color: #fff; padding: 14px 12px; text-align: left; font-size: 14px; white-space: nowrap; }
+.admin-table td { padding: 12px; font-size: 14px; border-bottom: 2px solid rgba(131,56,236,.08); vertical-align: top; }
+.admin-table tr:hover { background: rgba(58,134,255,.05); }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; }
+.form-grid .full { grid-column: 1 / -1; }
+.radio-line { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.radio-line label { display: inline-flex; gap: 6px; align-items: center; font-size: 15px; font-weight: 700; cursor: pointer; }
+@media (max-width: 760px) { .form-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="site-nav" id="siteNav"></header>
+
+<!-- 密码门 -->
+<section class="page-hero" id="gateSec" style="background:var(--surface-pink-wash);min-height:70vh;">
+  <div class="blob blob-violet" style="width:260px;height:260px;top:-80px;right:-60px;border-radius:45% 55% 40% 60%;"></div>
+  <div class="container">
+    <h1 class="hero-title" style="font-size:var(--text-heading-lg);">🛠️ 管理后台</h1>
+    <p class="hero-desc">本页仅供网站管理员使用，请勿把本页网址分享给他人。</p>
+    <div class="panel" style="max-width:440px;margin-top:24px;">
+      <h3 class="panel-title" id="gateTitle">🔑 管理员登录</h3>
+      <div id="gateBox"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 管理主界面 -->
+<main class="container" id="appSec" style="margin-top:var(--spacing-32);" hidden>
+  <div class="admin-bar">
+    <h2 style="font-size:var(--text-heading);font-weight:900;">🛠️ 岗位数据管理</h2>
+    <span id="draftFlag" class="draft-tip" hidden>● 有未发布的修改</span>
+    <div style="flex:1;"></div>
+    <button class="btn btn-ghost btn-sm" id="btnCfg">⚙️ 托管配置</button>
+    <button class="btn btn-violet btn-sm" id="btnNew">✚ 新增岗位</button>
+    <button class="btn btn-blue btn-sm" id="btnClean">🧹 清理过期岗位</button>
+    <button class="btn btn-pink" id="btnPublish">🚀 发布更新到网站</button>
+  </div>
+
+  <div class="panel" style="background:var(--surface-yellow-wash);box-shadow:none;">
+    <p class="muted" style="font-size:14px;line-height:1.8;">
+      📌 <b>操作说明</b>：所有增删改先保存在「草稿」里（存本机浏览器，关页面不丢）；确认无误后点 <b>「🚀 发布更新到网站」</b>，线上网站约 1 分钟后自动生效。<br>
+      📌 编辑已有岗位时编号保持不变、更新日期自动改今天（符合“3天更新规则：保留历史编号、刷新更新日期”）；新增岗位自动分配当日新编号。<br>
+      📌 每次发布的完整数据会自动下载一份 data.js 备份在你电脑，妥善保存即可。
+    </p>
+  </div>
+
+  <div class="admin-table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr><th>编号</th><th>更新日期</th><th>公司</th><th>岗位数</th><th>批次/类型</th><th>截止时间</th><th>状态</th><th>操作</th></tr>
+      </thead>
+      <tbody id="adminBody"></tbody>
+    </table>
+  </div>
+  <div class="empty-box" id="adminEmpty" hidden style="margin-top:20px;">
+    <div class="big">📭</div><h4>岗位库为空</h4><p>点「✚ 新增岗位」开始录入，或点「放弃草稿」恢复线上数据。</p>
+  </div>
+</main>
+
+<footer class="site-footer" id="siteFooter" style="margin-top:var(--spacing-64);"></footer>
+<div class="toast" id="globalToast"></div>
+<div id="editorRoot"></div>
+<div id="cfgRoot"></div>
+<div id="gateRoot"></div>
+
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

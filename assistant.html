@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 网申助手 — OfferUp 校招汇</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌈</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-nav" id="siteNav"></header>
+
+<section class="page-hero" style="background:var(--surface-pink-wash);">
+  <div class="blob blob-violet" style="width:280px;height:280px;top:-90px;right:-60px;border-radius:45% 55% 40% 60%;"></div>
+  <div class="blob blob-yellow" style="width:180px;height:180px;bottom:-60px;left:-40px;border-radius:60% 40% 55% 45%;"></div>
+  <div class="container">
+    <p class="breadcrumb"><a href="index.html">岗位汇总表</a> / AI 网申助手</p>
+    <h1 class="hero-title" style="font-size:var(--text-heading-lg);">🤖 AI 网申助手</h1>
+    <p class="hero-desc">输入目标企业与岗位，选择一份简历，一键生成网申开放问题回答初稿，或对简历提出优化建议。<b>当前版本为本地模板引擎（不联网）</b>，生成内容请务必结合自身真实经历修改后使用。</p>
+    <div class="mod-nav">
+      <a href="index.html">← 返回岗位汇总表</a>
+      <a href="resume.html">简历管理 →</a>
+      <a href="progress.html">我的投递进展 →</a>
+    </div>
+  </div>
+</section>
+
+<main class="container" style="margin-top:var(--spacing-32);">
+
+  <div class="tabs">
+    <button class="tab-btn on" data-tab="qa">📝 网申问题回答</button>
+    <button class="tab-btn" data-tab="resume">🚀 简历优化建议</button>
+  </div>
+
+  <!-- Tab 1：网申开放问题回答 -->
+  <section id="tabQa" class="panel">
+    <h3 class="panel-title">生成网申开放问题回答</h3>
+    <div class="editor-grid">
+      <label class="field"><span>目标企业 *</span><input type="text" id="qaCompany" placeholder="如：腾讯 / 中国银行"></label>
+      <label class="field"><span>目标岗位 *</span><input type="text" id="qaPosition" placeholder="如：产品经理 / 信息科技岗"></label>
+      <label class="field"><span>使用简历</span><select id="qaResume"></select></label>
+      <label class="field"><span>问题类型</span>
+        <select id="qaType">
+          <option value="intro">自我介绍</option>
+          <option value="why">求职动机（为什么选择我们）</option>
+          <option value="plan">职业规划</option>
+          <option value="strength">优势与不足</option>
+          <option value="team">团队合作经历</option>
+          <option value="story">个人经历挖掘（STAR法则）</option>
+          <option value="custom">自定义问题</option>
+        </select>
+      </label>
+      <label class="field full" id="customQBox" hidden><span>自定义问题 *</span><input type="text" id="qaCustom" placeholder="如：请描述一次你克服困难的经历"></label>
+      <label class="field full"><span>补充要求（可选）</span><input type="text" id="qaExtra" placeholder="如：字数300字以内 / 突出数据分析能力"></label>
+    </div>
+    <div class="modal-actions" style="margin-top:20px;">
+      <button class="btn btn-pink" id="qaGen">✨ 生成回答初稿</button>
+      <button class="btn btn-ghost" id="qaCopy">📋 复制结果</button>
+      <button class="btn btn-ghost" id="qaClear">清空</button>
+    </div>
+    <div style="margin-top:16px;">
+      <textarea class="ai-output" id="qaOut" placeholder="生成的回答会出现在这里，可直接编辑修改…"></textarea>
+      <p class="muted" style="margin-top:8px;">⚠️ 生成内容为初稿与写作框架，请替换为你的真实经历后再提交网申，切勿虚构经历。</p>
+    </div>
+  </section>
+
+  <!-- Tab 2：简历优化建议 -->
+  <section id="tabResume" class="panel" hidden>
+    <h3 class="panel-title">简历优化建议</h3>
+    <div class="filter-row">
+      <label class="field"><span>选择简历</span><select id="rsResume"></select></label>
+      <button class="btn btn-violet" id="rsGen">🔍 开始分析</button>
+    </div>
+    <div id="rsOut" style="margin-top:20px;">
+      <div class="empty-box"><div class="big">🧐</div><h4>选择一份简历，点击「开始分析」</h4><p>将从完整性、量化表达、动词使用、篇幅四方面给出建议。</p></div>
+    </div>
+  </section>
+
+  <div class="panel" style="background:var(--surface-yellow-wash);box-shadow:none;">
+    <h3 class="panel-title">📌 使用说明</h3>
+    <p class="muted" style="font-size:15px;">
+      · 本模块当前为<b>本地规则模板引擎</b>：根据你选择的简历内容（教育、实习、项目、技能）与目标岗位拼装回答框架，不调用在线大模型、不联网。<br>
+      · 若尚未在「简历管理」中创建简历，生成结果将使用通用框架，建议先去填写简历。<br>
+      · 正式版将接入大模型能力（接入后此提示会更新），生成质量会进一步提升。
+    </p>
+  </div>
+</main>
+
+<footer class="site-footer" id="siteFooter" style="margin-top:var(--spacing-64);"></footer>
+<div class="toast" id="globalToast"></div>
+
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script src="js/assistant.js"></script>
+</body>
+</html>

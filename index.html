@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OfferUp 校招汇 — 27届校招/秋招/实习最新信息免费汇总表</title>
+<meta name="description" content="面向校招、秋招和实习求职者的校招信息汇总网站，提供招聘信息筛选、简历管理、AI网申助手和投递进展记录。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌈</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- 导航栏 -->
+<header class="site-nav" id="siteNav"></header>
+
+<!-- 顶部：标题 Slogan 区 -->
+<section class="hero">
+  <div class="blob blob-yellow" style="width:300px;height:300px;top:-90px;right:-60px;border-radius:60% 40% 55% 45%;transform:rotate(15deg);"></div>
+  <div class="blob blob-violet" style="width:200px;height:200px;bottom:-70px;left:-50px;border-radius:45% 55% 40% 60%;"></div>
+  <div class="blob blob-pink" style="width:150px;height:150px;top:40px;left:44%;border-radius:55% 45% 60% 40%;"></div>
+  <div class="container">
+    <div class="hero-badges">
+      <span class="badge-emoji">🎓 面向 24-28 届应届生</span>
+      <span class="badge-emoji badge-mint">🆓 全站免费</span>
+      <span class="badge-emoji" style="background:rgba(58,134,255,.15);">🔄 每3天更新</span>
+    </div>
+    <h1 class="hero-title" id="heroTitle"></h1>
+    <p class="hero-slogan" id="heroSlogan"></p>
+    <p class="hero-desc" id="heroDesc"></p>
+
+    <!-- 核心数据统计卡片 -->
+    <div class="stats" id="statsRow"></div>
+  </div>
+</section>
+
+<main class="container">
+
+  <!-- 筛选控件栏 -->
+  <section class="filter-panel" id="filterPanel" aria-label="岗位筛选">
+    <h3>🕵️ 筛一筛，找到心仪岗位</h3>
+    <div class="filter-row">
+      <label class="field"><span>企业性质</span>
+        <select id="fNature"><option>全部性质</option></select>
+      </label>
+      <label class="field"><span>行业</span>
+        <select id="fIndustry"><option>全部行业</option></select>
+      </label>
+      <label class="field"><span>截止时间</span>
+        <select id="fDeadline">
+          <option value="all">全部</option>
+          <option value="soon">近期截止（14天内）</option>
+          <option value="rolling">招满即止</option>
+        </select>
+      </label>
+      <div class="field loc-select"><span>工作地点</span>
+        <button class="chip" id="locBtn">📍 选择地点（可多选）</button>
+        <div id="locDrop" hidden></div>
+      </div>
+      <label class="field" style="flex:1;min-width:220px;"><span>搜索</span>
+        <input type="text" id="fSearch" placeholder="输入公司名或岗位关键词，如：算法、银行…">
+      </label>
+      <button class="btn btn-pink btn-sm" id="btnReset">重置筛选</button>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:24px;margin-top:20px;">
+      <div class="field"><span>招聘类型（多选）</span>
+        <div class="chip-group" id="typeChips"></div>
+      </div>
+      <div class="field"><span>毕业届数（多选）</span>
+        <div class="chip-group" id="gradeChips"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 结果条 + 分页 -->
+  <div class="result-bar">
+    <div class="result-count" id="resultCount"></div>
+    <div class="result-spacer"></div>
+    <label class="pagesize">每页
+      <select id="pageSize">
+        <option value="20" selected>20条</option>
+        <option value="50">50条</option>
+        <option value="100">100条</option>
+      </select>
+    </label>
+    <label class="pagesize desktop-only" style="gap:6px;">
+      <input type="checkbox" id="showExpired"> 显示已截止岗位
+    </label>
+  </div>
+
+  <!-- PC 端岗位大表格 -->
+  <section class="table-area" aria-label="岗位信息汇总表">
+    <div class="table-wrap">
+      <table class="job-table">
+        <thead>
+          <tr>
+            <th>编号</th><th>更新日期</th><th>公司</th><th>行业</th><th>性质</th>
+            <th>招聘岗位</th><th>工作地点</th><th>应届生平均薪资（仅参考）</th><th>企业说明</th>
+            <th>招聘公告</th><th>批次 / 类型</th><th>截止时间</th><th>投递入口</th><th>投递进展</th>
+          </tr>
+        </thead>
+        <tbody id="jobBody"></tbody>
+      </table>
+    </div>
+    <div class="empty-box" id="emptyBox" hidden>
+      <div class="big">🔍</div>
+      <h4>没有找到符合条件的岗位</h4>
+      <p>试试放宽筛选条件，或点击「重置筛选」查看全部岗位。</p>
+    </div>
+  </section>
+
+  <!-- 分页（表格下方） -->
+  <div class="pagination" id="paginationTop"></div>
+
+  <!-- 岗位卡片精简预览列表（移动端即主视图） -->
+  <section class="card-section">
+    <div class="section-head">
+      <h2>📋 岗位卡片速览</h2>
+      <p>手机端看这里更舒服 · 当前页岗位一卡一条</p>
+    </div>
+    <div class="card-grid" id="cardGrid"></div>
+  </section>
+
+  <div class="pagination" id="paginationBottom"></div>
+
+  <!-- 更新规则说明 -->
+  <section class="rules-note">
+    <h4>🔄 每3天批量更新机制</h4>
+    <p>· <b>新增</b>：每3天补充新放出的校招与实习岗位，分配新编号并打上更新日期标签（如「今日更新」）。</p>
+    <p>· <b>清理</b>：固定日期截止的岗位到期自动下架；「招满为止 / 尽快投递」类岗位每周期核验企业公告，确认关闭立即下架。</p>
+    <p>· <b>更新</b>：企业修改截止时间或岗位要求时同步更新对应字段，保留历史编号、刷新更新日期。</p>
+    <p>· <b>核验</b>：所有岗位对公司名称、岗位名称、招聘届数、截止时间、官方公告与投递入口进行多维交叉核验，过滤过期与虚假岗位。</p>
+  </section>
+</main>
+
+<!-- WHY US -->
+<section class="whyus">
+  <div class="blob blob-blue" style="width:280px;height:280px;top:-80px;left:-70px;border-radius:55% 45% 60% 40%;"></div>
+  <div class="blob blob-yellow" style="width:220px;height:220px;bottom:-60px;right:-40px;border-radius:40% 60% 45% 55%;"></div>
+  <div class="container">
+    <div class="section-head" style="text-align:left;">
+      <h2>Why Us ？</h2>
+      <p>我们只做一件事：把真实、新鲜的校招信息整理清楚。</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <span class="badge-emoji">✅ 多维核验</span>
+        <h4>每条岗位交叉确认</h4>
+        <p>公司全称、岗位名称、招聘届数、截止时间、官方公告与投递入口多维交叉核对，过滤过期、虚假岗位。</p>
+      </div>
+      <div class="why-card">
+        <span class="badge-emoji">🔄 定期更新</span>
+        <h4>每3天全库刷新</h4>
+        <p>每3天批量更新岗位库，新增新岗位、清理已过期与已招满岗位，首页统计数字实时重算。</p>
+      </div>
+      <div class="why-card">
+        <span class="badge-emoji">🆓 免费服务</span>
+        <h4>信息免费 + 三件套工具</h4>
+        <p>岗位信息免费查阅，无需登录；另配<b>简历管理、AI 网申助手、投递进展记录</b>三个配套工具，一站搞定求职。</p>
+      </div>
+      <div class="why-card">
+        <span class="badge-emoji">⚖️ 免责声明</span>
+        <h4>仅做信息聚合</h4>
+        <p>薪资为网络参考，不代表企业正式 offer 薪资；岗位最终以企业官方公告为准。本站不属于招聘方。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer" id="siteFooter"></footer>
+
+<div class="toast" id="globalToast"></div>
+
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>简历管理 — OfferUp 校招汇</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌈</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-nav" id="siteNav"></header>
+
+<section class="page-hero" style="background:var(--surface-pink-wash);">
+  <div class="blob blob-yellow" style="width:260px;height:260px;top:-80px;right:-50px;border-radius:55% 45% 60% 40%;"></div>
+  <div class="container">
+    <p class="breadcrumb"><a href="index.html">岗位汇总表</a> / 简历管理</p>
+    <h1 class="hero-title" style="font-size:var(--text-heading-lg);">💼 简历管理</h1>
+    <p class="hero-desc">多份简历在线保存，可新建、上传、编辑、导出，并设为 AI 网申助手的默认简历。所有数据只保存在你自己的浏览器里。</p>
+    <div class="mod-nav">
+      <a href="index.html">← 返回岗位汇总表</a>
+      <a href="assistant.html">AI网申助手 →</a>
+      <a href="progress.html">我的投递进展 →</a>
+    </div>
+  </div>
+</section>
+
+<main class="container" style="margin-top:var(--spacing-32);">
+
+  <div class="panel">
+    <h3 class="panel-title">📁 我的简历库</h3>
+    <div class="filter-row" style="margin-bottom:20px;">
+      <button class="btn btn-pink" id="btnNew">✚ 新建空白简历</button>
+      <label class="btn btn-violet" style="cursor:pointer;">📤 上传简历文件
+        <input type="file" id="fileUpload" accept=".txt,.md,.html,.doc,.docx,.pdf" style="display:none;">
+      </label>
+      <span class="muted" style="align-self:center;">支持 .txt / .md 直接读取内容；Word / PDF 记录文件名备用（正式站点将支持在线解析）。</span>
+    </div>
+    <div class="resume-grid" id="resumeGrid"></div>
+  </div>
+
+  <div class="panel" style="background:var(--surface-yellow-wash);box-shadow:none;">
+    <h3 class="panel-title">☝️ 使用说明</h3>
+    <p class="muted" style="font-size:15px;">
+      · 「新建空白简历」在线编辑模板：基本信息、教育背景、实习/项目经历、技能证书、自我评价，支持多段增删。<br>
+      · 「设为默认」后，AI 网申助手将自动读取这份简历为你生成网申回答。<br>
+      · 简历数据保存在本机浏览器（localStorage），换电脑或清浏览器缓存前请先「导出txt」备份。<br>
+      · 本模块为本地演示版，后续接入云端账号后可实现多端同步。
+    </p>
+  </div>
+</main>
+
+<footer class="site-footer" id="siteFooter" style="margin-top:var(--spacing-64);"></footer>
+<div class="toast" id="globalToast"></div>
+
+<!-- 编辑弹窗容器 -->
+<div id="editorRoot"></div>
+
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script src="js/resume.js"></script>
+</body>
+</html>
